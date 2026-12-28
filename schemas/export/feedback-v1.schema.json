@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ccmem/export/feedback-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "trace_id", "rating", "reason_category", "actor", "ts", "reason_text_included"],
+  "properties": {
+    "schema_version": {"type": "integer", "enum": [1]},
+    "trace_id": {"type": "string"},
+    "rating": {"type": "string", "enum": ["useful", "not-useful", "incorrect"]},
+    "reason_category": {"type": ["string", "null"]},
+    "actor": {"type": "string"},
+    "ts": {"type": "string"},
+    "reason_text_included": {"type": "boolean", "enum": [false]}
+  }
+}

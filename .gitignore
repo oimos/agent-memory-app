@@ -1,0 +1,12 @@
+/target
+/frontend/node_modules
+/frontend/dist
+/tmp
+/reports
+/runs
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+.ccmem/
+# Synthetic fixtures under tests/fixtures are intentionally tracked.
+!tests/fixtures/**

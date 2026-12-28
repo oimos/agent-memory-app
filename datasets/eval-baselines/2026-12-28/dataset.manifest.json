@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "dataset_id": "pilot-shaped-v1",
+  "version": "1.0.0",
+  "project_id": "eval-pilot-shaped",
+  "created_at": "2026-12-28T00:00:00Z",
+  "cases_file": "cases.jsonl",
+  "cases_digest": "ce34c34c2d9fab48ec01f970118ee8d83fe80a3307445b7d593007de124f6bf9",
+  "case_count": 33,
+  "label_source": "human_curated_synthetic",
+  "sensitivity": "synthetic",
+  "description": "gen_corpus.py seed=7 days=90 sessions_per_day=5. Pilot-shaped synthetic corpus.",
+  "limitations": [
+    "Synthetic; vocabulary and noise are template-generated.",
+    "Labels are record uuids of this generator run; changing seed/size invalidates them."
+  ]
+}

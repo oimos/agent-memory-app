@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ccmem/export/aggregate-v1",
+  "title": "Aggregate JSON file (metrics, cache_usage, token_usage, memory_inventory, system_health, config_snapshot)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "schema_version", "period", "definitions", "data"],
+  "properties": {
+    "schema": {"type": "string"},
+    "schema_version": {"type": "integer", "enum": [1]},
+    "period": {"type": "object"},
+    "definitions": {"type": "object"},
+    "data": {"type": "object"}
+  }
+}

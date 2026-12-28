@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ccmem/export/change-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "ts", "kind", "target", "actor", "values_included"],
+  "properties": {
+    "schema_version": {"type": "integer", "enum": [1]},
+    "ts": {"type": "string"},
+    "kind": {"type": "string"},
+    "target": {"type": "string"},
+    "actor": {"type": "string"},
+    "values_included": {"type": "boolean", "enum": [false]}
+  }
+}

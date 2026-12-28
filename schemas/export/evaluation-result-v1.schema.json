@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ccmem/export/evaluation-result-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "kind", "created_at", "status", "strategy", "k", "dataset_digest", "metrics", "case_ids"],
+  "properties": {
+    "schema_version": {"type": "integer", "enum": [1]},
+    "run_id": {"type": "string"},
+    "kind": {"type": "string"},
+    "created_at": {"type": "string"},
+    "status": {"type": "string"},
+    "strategy": {"type": ["string", "null"]},
+    "k": {"type": ["integer", "null"]},
+    "dataset_digest": {"type": ["string", "null"]},
+    "metrics": {"type": "object"},
+    "case_ids": {"type": "array", "items": {"type": "string"}}
+  }
+}

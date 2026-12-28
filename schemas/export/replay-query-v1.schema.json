@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ccmem/export/replay-query-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "op_id", "timestamp", "query_text", "strategy", "filters_included", "returned_event_ids"],
+  "properties": {
+    "schema_version": {"type": "integer", "enum": [1]},
+    "op_id": {"type": "string"},
+    "timestamp": {"type": "string"},
+    "query_text": {"type": "string"},
+    "strategy": {"type": ["string", "null"]},
+    "filters_included": {"type": "boolean", "enum": [false]},
+    "returned_event_ids": {"type": "array", "items": {"type": "string"}}
+  }
+}

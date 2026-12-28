@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>CCMEM dashboard</title>
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header>
+  <strong>CCMEM</strong>
+  <label>Project <select id="project"></select></label>
+  <label>From <input id="from" type="date"></label>
+  <label>To (excl.) <input id="to" type="date"></label>
+  <button id="apply" type="button">Apply</button>
+  <span class="muted">read-only · local · no network</span>
+</header>
+<nav id="nav"></nav>
+<main id="main"><p class="muted">Loading…</p></main>
+</body>
+</html>

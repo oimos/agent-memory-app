@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "dataset_id": "synthetic-v1",
+  "version": "1.0.0",
+  "project_id": "fixture-project-a",
+  "created_at": "2026-12-28T00:00:00Z",
+  "cases_file": "cases.jsonl",
+  "cases_digest": "ac6fd953736749fe2e09bd6955e60a94ca8c20eac2550d64b4d85bd3009827bd",
+  "case_count": 26,
+  "label_source": "human_curated_synthetic",
+  "sensitivity": "synthetic",
+  "description": "Labels for `ccmem fixture generate --eval` project A. All content synthetic.",
+  "limitations": [
+    "Small (26 cases); metrics have wide variance.",
+    "Labels reference fixture record uuids; regenerating fixtures with different content invalidates them.",
+    "required_facts are not auto-graded."
+  ]
+}

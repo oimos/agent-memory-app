@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ccmem/export/manifest-v1",
+  "title": "CCMEM export manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "export_id", "created_at", "profile", "period", "project_alias", "application_version", "db_schema_version", "index_generation", "active_generation", "config_hash", "privacy", "coverage", "collection_mode", "files", "warning"],
+  "properties": {
+    "schema_version": {"type": "string", "enum": ["1.0.0"]},
+    "export_id": {"type": "string"},
+    "created_at": {"type": "string"},
+    "profile": {"type": "string", "enum": ["improvement", "replay"]},
+    "period": {"type": "object", "additionalProperties": false, "required": ["start", "end_exclusive", "timezone", "display_timezone"],
+      "properties": {"start": {"type": "string"}, "end_exclusive": {"type": "string"}, "timezone": {"type": "string", "enum": ["UTC"]}, "display_timezone": {"type": "string"}}},
+    "project_alias": {"type": "string"},
+    "application_version": {"type": "string"},
+    "db_schema_version": {"type": "integer"},
+    "index_generation": {"type": "string"},
+    "active_generation": {"type": "string"},
+    "config_hash": {"type": "string"},
+    "privacy": {"type": "object", "additionalProperties": false, "required": ["profile", "raw_content_included", "query_text_included", "paths_included", "anonymized"],
+      "properties": {"profile": {"type": "string", "enum": ["safe_metadata", "replay_query_text"]}, "raw_content_included": {"type": "boolean", "enum": [false]},
+        "query_text_included": {"type": "boolean"}, "paths_included": {"type": "boolean", "enum": [false]}, "anonymized": {"type": "boolean", "enum": [false]}}},
+    "coverage": {"type": "object", "additionalProperties": false, "required": ["known_source_count", "missing_sources", "trace_correlation", "usage_fields"],
+      "properties": {"known_source_count": {"type": "integer"}, "missing_sources": {"type": "integer"}, "trace_correlation": {"type": "string", "enum": ["none", "partial", "full"]},
+        "usage_fields": {"type": "string", "enum": ["none", "partial", "full"]}}},
+    "collection_mode": {"type": "object", "additionalProperties": false, "required": ["query_text_captured", "raw_feedback_text_captured"],
+      "properties": {"query_text_captured": {"type": "boolean"}, "raw_feedback_text_captured": {"type": "boolean"}}},
+    "files": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["path", "schema", "bytes", "blake3", "records"],
+      "properties": {"path": {"type": "string"}, "schema": {"type": "string"}, "bytes": {"type": "integer"}, "blake3": {"type": "string"}, "records": {"type": ["integer", "null"]}}}},
+    "warning": {"type": "string"}
+  }
+}
