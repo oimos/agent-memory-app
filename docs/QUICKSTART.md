@@ -5,6 +5,16 @@ pilot で検証した構成に合わせています（`docs/PRODUCTION_READINESS
 - モデルジョブ・Haiku・Global Hook・LaunchAgent はオフのままです。
 - 試験運用の対象は、顧客データを含まない自分の開発プロジェクトに限ります。
 
+## 最短手順（§1〜3 をまとめて実行）
+
+```sh
+~/Dev/agent-memory-app/scripts/ccmem-start-project.sh ~/Dev/<project>   # 各段階で dry-run を表示し、y/N で確認
+```
+
+- `--yes` を付けると確認を省きます。
+- 何度実行しても同じ状態になります（登録済みなら init は省きます）。
+- 終わったら §4 の動作確認をしてください。
+
 ## 0. 前提
 
 - macOS、Claude Code 2.1.335 以上（Interrupt hook に必要。検証は 2.1.358）。
