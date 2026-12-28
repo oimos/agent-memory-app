@@ -15,6 +15,42 @@ CCMEM は、登録したプロジェクトの Claude Code セッション記録�
 
 ---
 
+## 新しいプロジェクトで使い始める（コマンド 1 つ）
+
+`ccmem` を `~/.local/bin` にインストール済みであれば、次の 1 行で始められます。インストール手順は下の「1. ビルドとインストール」にあります。
+
+```sh
+~/Dev/agent-memory-app/scripts/ccmem-start-project.sh ~/Dev/<新しいプロジェクト>
+```
+
+- 各段階で変更内容の確認（dry-run）を表示してから、y/N を聞きます。確認を省くときは末尾に `--yes` を付けます。
+- 対象のディレクトリに `cd` してから実行する場合は、引数は要りません。
+- 何度実行しても結果は同じです。登録済みなら登録の段階を飛ばします。
+
+### スクリプトがやること
+
+1. **`ccmem doctor` で環境を確認**：ビルドと Claude Code のバージョンを見ます（読み取りのみ）。
+2. **プロジェクトを登録**：データの保存先は `~/.local/share/ccmem/projects/<ディレクトリ名>` で、プロジェクトの外に置きます。
+3. **Hook をプロジェクト単位で追加**：書き込み先は `<project>/.claude/settings.local.json` だけで、`~/.claude/settings.json` には触れません。
+4. **最終確認**：検索戦略が `hybrid-evidence-v1` か、モデルの自動実行がオフか、verify が通るかを表示します。
+
+Global Hook・LaunchAgent・モデルジョブは入れません。ホーム直下や `~/.claude` を指定した場合は、登録を拒否して止まります。
+
+### 終わったら（動作確認）
+
+```sh
+cd ~/Dev/<project> && claude      # 架空の決定を伝えて /exit → 新しいセッションでその決定を質問
+ccmem search "<キーワード>"         # 別のターミナルで、保存されたかを確認
+```
+
+**やめるとき：** `cd ~/Dev/<project> && ccmem hooks uninstall --scope project`（収集済みのデータは残ります）
+
+- 最初の 1 件は、`--yes` を付けずに確認を見ながら実行するのがおすすめです。
+- 詳しい手順は [docs/QUICKSTART.md](docs/QUICKSTART.md) にあります。
+- 試験運用の範囲（顧客案件では使わない）は [docs/PRODUCTION_READINESS.md](docs/PRODUCTION_READINESS.md) §10 にあります。
+
+---
+
 ## 日本語クイックスタート
 
 ### 1. ビルドとインストール
